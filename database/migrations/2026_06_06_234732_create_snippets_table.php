@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('snippets', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('title');
+            $table->text('description')->nullable();
+            $table->longText('code');
+            $table->string('language', 50);
+            $table->boolean('is_public')->default(false);
             $table->timestamps();
         });
     }
