@@ -8,6 +8,10 @@ use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+Route::get('/shared/{token}', [ShareTokenController::class, 'show']);
+
 // Públicas
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/shared/{token}', [ShareTokenController::class, 'show']);

@@ -38,4 +38,27 @@ class AuthController extends Controller
     {
         return response()->json($request->user());
     }
+
+    public function loginWeb(Request $request)
+    {
+        $request->validate([
+            'email'    => 'required|email',
+            'password' => 'required',
+        ]);
+
+        if (!Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
+            return back()->withErrors(['email' => 'Credenciales incorrectas']);
+        }
+
+        $request->session()->regenerate();
+        return redirect()->intended(route('dashboard'));
+    }
+
+    public function logoutWeb(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login');
+    }
 }
