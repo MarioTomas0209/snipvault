@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@inertiajs/react";
-import { Star, Share2, Trash2, Edit, Copy, Check } from "lucide-react";
+import { Star, Share2, Trash2, Edit, Copy, Check, Globe } from "lucide-react";
 import type { Snippet } from "../../types";
 import LanguageBadge from "../UI/LanguageBadge";
 import {
@@ -73,7 +73,18 @@ export default function SnippetCard({
                         </p>
                     )}
                 </div>
-                <LanguageBadge language={snippet.language} />
+                <div className="flex items-center gap-1.5 shrink-0">
+                    {snippet.is_public && (
+                        <span
+                            className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-sky-50 text-sky-700"
+                            title="Snippet público"
+                        >
+                            <Globe size={11} />
+                            Público
+                        </span>
+                    )}
+                    <LanguageBadge language={snippet.language} />
+                </div>
             </div>
 
             {/* Code preview */}

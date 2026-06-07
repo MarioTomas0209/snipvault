@@ -8,7 +8,7 @@ import { javascript } from "@codemirror/lang-javascript";
 import { php } from "@codemirror/lang-php";
 import { sql } from "@codemirror/lang-sql";
 import { X, Plus } from "lucide-react";
-import { LANGUAGES } from "../../constants/languages";
+import LanguageSelect from "../../Components/UI/LanguageSelect";
 import type { PageProps as AppPageProps } from "../../types";
 
 const languageExtension = (lang: string) => {
@@ -162,17 +162,10 @@ export default function EditSnippet() {
                             <label className="block text-sm font-medium text-gray-700 mb-1.5">
                                 Lenguaje <span className="text-red-500">*</span>
                             </label>
-                            <select
+                            <LanguageSelect
                                 value={language}
-                                onChange={(e) => setLanguage(e.target.value)}
-                                className="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg outline-none focus:border-violet-500 bg-white transition-colors"
-                            >
-                                {LANGUAGES.map((l) => (
-                                    <option key={l} value={l}>
-                                        {l}
-                                    </option>
-                                ))}
-                            </select>
+                                onChange={setLanguage}
+                            />
                         </div>
                         <div className="flex items-end pb-2.5">
                             <label className="flex items-center gap-2 cursor-pointer">

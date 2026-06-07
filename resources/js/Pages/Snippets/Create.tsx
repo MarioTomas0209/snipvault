@@ -8,6 +8,7 @@ import { javascript } from "@codemirror/lang-javascript";
 import { php } from "@codemirror/lang-php";
 import { sql } from "@codemirror/lang-sql";
 import { X, Plus } from "lucide-react";
+import LanguageSelect from "../../Components/UI/LanguageSelect";
 
 const languageExtension = (lang: string) => {
     if (lang === "javascript" || lang === "typescript")
@@ -16,68 +17,6 @@ const languageExtension = (lang: string) => {
     if (lang === "sql") return sql();
     return javascript();
 };
-
-const LANGUAGES = [
-    "angular",
-    "astro",
-    "bash",
-    "bootstrap",
-    "c",
-    "cpp",
-    "csharp",
-    "css",
-    "dart",
-    "django",
-    "dockerfile",
-    "elixir",
-    "express",
-    "fastapi",
-    "flask",
-    "flutter",
-    "gatsby",
-    "go",
-    "haskell",
-    "html",
-    "ionic",
-    "java",
-    "javascript",
-    "json",
-    "jsx",
-    "kotlin",
-    "laravel",
-    "lua",
-    "markdown",
-    "nestjs",
-    "nextjs",
-    "nuxt",
-    "perl",
-    "php",
-    "powershell",
-    "python",
-    "quasar",
-    "r",
-    "rails",
-    "react",
-    "reactnative",
-    "remix",
-    "ruby",
-    "rust",
-    "scala",
-    "shell",
-    "springboot",
-    "sql",
-    "svelte",
-    "sveltekit",
-    "swift",
-    "symfony",
-    "tailwind",
-    "tsx",
-    "typescript",
-    "vite",
-    "vue",
-    "wordpress",
-    "yaml",
-];
 
 export default function CreateSnippet() {
     const [title, setTitle] = useState("");
@@ -191,17 +130,10 @@ export default function CreateSnippet() {
                             <label className="block text-sm font-medium text-gray-700 mb-1.5">
                                 Lenguaje <span className="text-red-500">*</span>
                             </label>
-                            <select
+                            <LanguageSelect
                                 value={language}
-                                onChange={(e) => setLanguage(e.target.value)}
-                                className="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg outline-none focus:border-violet-500 bg-white transition-colors"
-                            >
-                                {LANGUAGES.map((l) => (
-                                    <option key={l} value={l}>
-                                        {l}
-                                    </option>
-                                ))}
-                            </select>
+                                onChange={setLanguage}
+                            />
                         </div>
                         <div className="flex items-end pb-2.5">
                             <label className="flex items-center gap-2 cursor-pointer">
