@@ -11,8 +11,11 @@ class SnippetController extends Controller
 {
     public function index(Request $request)
     {
+        $userId = $request->user()->id;
+
         $query = Snippet::with('tags', 'user:id,name')
-            ->when(!$request->user()->isAdmin(), fn($q) => $q->where('user_id', $request->user()->id));
+            ->visibleTo($request->user())
+            ->withExists(['favoritedBy as favorited' => fn($q) => $q->where('user_id', $userId)]);
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -33,7 +36,13 @@ class SnippetController extends Controller
             $query->whereHas('favoritedBy', fn($q) => $q->where('user_id', $request->user()->id));
         }
 
-        return response()->json($query->latest()->get());
+        $snippets = $query->latest()->get()->map(function (Snippet $snippet) {
+            $snippet->favorited = (bool) $snippet->favorited;
+
+            return $snippet;
+        });
+
+        return response()->json($snippets);
     }
 
     public function store(Request $request)
@@ -69,11 +78,14 @@ class SnippetController extends Controller
 
     public function show(Request $request, Snippet $snippet)
     {
-        if (!$request->user()->isAdmin() && $snippet->user_id !== $request->user()->id) {
+        if (!$snippet->isVisibleTo($request->user())) {
             return response()->json(['message' => 'No autorizado'], 403);
         }
 
-        return response()->json($snippet->load('tags', 'user:id,name'));
+        $snippet->load('tags', 'user:id,name');
+        $snippet->favorited = $snippet->isFavoritedBy($request->user());
+
+        return response()->json($snippet);
     }
 
     public function update(Request $request, Snippet $snippet)

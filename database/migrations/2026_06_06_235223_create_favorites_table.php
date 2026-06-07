@@ -15,7 +15,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('snippet_id')->constrained()->cascadeOnDelete();
             $table->primary(['user_id', 'snippet_id']);
-            $table->timestamp('created_at')->useCurrent();
+            $table->timestamps();
         });
     }
 

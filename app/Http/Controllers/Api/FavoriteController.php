@@ -10,6 +10,10 @@ class FavoriteController extends Controller
 {
     public function toggle(Request $request, Snippet $snippet)
     {
+        if (!$snippet->isVisibleTo($request->user())) {
+            return response()->json(['message' => 'No autorizado'], 403);
+        }
+
         $user = $request->user();
         $user->favorites()->toggle($snippet->id);
         $isFavorited = $snippet->isFavoritedBy($user);

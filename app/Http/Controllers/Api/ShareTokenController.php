@@ -21,7 +21,7 @@ class ShareTokenController extends Controller
         return response()->json([
             'token'      => $token->token,
             'expires_at' => $token->expires_at,
-            'url'        => url("/api/shared/{$token->token}"),
+            'url'        => url("/shared/{$token->token}"),
         ]);
     }
 

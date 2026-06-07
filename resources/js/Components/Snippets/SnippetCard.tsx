@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@inertiajs/react";
 import { Star, Share2, Trash2, Edit, Copy, Check, Globe } from "lucide-react";
 import type { Snippet } from "../../types";
@@ -26,6 +26,10 @@ export default function SnippetCard({
 }: Props) {
     const [favorited, setFavorited] = useState(snippet.favorited ?? false);
     const [copied, setCopied] = useState(false);
+
+    useEffect(() => {
+        setFavorited(snippet.favorited ?? false);
+    }, [snippet.favorited]);
     const [sharing, setSharing] = useState(false);
     const [shareUrl, setShareUrl] = useState<string | null>(null);
     const canEdit = isAdmin || snippet.user_id === currentUserId;
@@ -72,6 +76,12 @@ export default function SnippetCard({
                             {snippet.description}
                         </p>
                     )}
+                    {snippet.user &&
+                        snippet.user_id !== currentUserId && (
+                            <p className="text-xs text-gray-400 mt-0.5 truncate">
+                                por {snippet.user.name}
+                            </p>
+                        )}
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                     {snippet.is_public && (

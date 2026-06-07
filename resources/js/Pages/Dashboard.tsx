@@ -14,18 +14,18 @@ export default function Dashboard() {
             icon: Code2,
             color: "bg-violet-50 text-violet-600",
         },
-        {
-            label: "Favoritos",
-            href: "/snippets?favorites=true",
-            icon: Star,
-            color: "bg-amber-50 text-amber-600",
-        },
-        {
-            label: "Importar",
-            href: "/snippets?import=true",
-            icon: Upload,
-            color: "bg-teal-50 text-teal-600",
-        },
+        // {
+        //     label: "Favoritos",
+        //     href: "/snippets?favorites=true",
+        //     icon: Star,
+        //     color: "bg-amber-50 text-amber-600",
+        // },
+        // {
+        //     label: "Importar",
+        //     href: "/snippets?import=true",
+        //     icon: Upload,
+        //     color: "bg-teal-50 text-teal-600",
+        // },
         ...(auth.user.role === "admin"
             ? [
                   {

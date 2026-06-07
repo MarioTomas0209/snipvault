@@ -11,6 +11,7 @@ import {
     Menu,
     X,
     ChevronRight,
+    Home,
 } from "lucide-react";
 
 interface Props {
@@ -25,14 +26,15 @@ export default function AppLayout({ children, title }: Props) {
     const logout = () => router.post("/logout");
 
     const navItems = [
+        { href: "/", label: "Inicio", icon: Home },
         { href: "/snippets", label: "Snippets", icon: Code2 },
         {
             href: "/snippets/create",
             label: "Nuevo snippet",
             icon: ChevronRight,
         },
-        { href: "/snippets?favorites=true", label: "Favoritos", icon: Star },
-        { href: "/snippets?import=true", label: "Importar", icon: Upload },
+        // { href: "/snippets?favorites=true", label: "Favoritos", icon: Star },
+        // { href: "/snippets?import=true", label: "Importar", icon: Upload },
         ...(auth.user.role === "admin"
             ? [{ href: "/users", label: "Usuarios", icon: Users }]
             : []),
