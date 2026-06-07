@@ -19,13 +19,15 @@ class AuthController extends Controller
             return response()->json(['message' => 'Credenciales incorrectas'], 401);
         }
 
+        if (!Auth::user()->is_active) {
+            Auth::logout();
+            return response()->json(['message' => 'Cuenta desactivada'], 403);
+        }
+
         $user  = Auth::user();
         $token = $user->createToken('snipvault')->plainTextToken;
 
-        return response()->json([
-            'user'  => $user,
-            'token' => $token,
-        ]);
+        return response()->json(['user' => $user, 'token' => $token]);
     }
 
     public function logout(Request $request)
@@ -48,6 +50,11 @@ class AuthController extends Controller
 
         if (!Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
             return back()->withErrors(['email' => 'Credenciales incorrectas']);
+        }
+
+        if (!Auth::user()->is_active) {
+            Auth::logout();
+            return back()->withErrors(['email' => 'Tu cuenta ha sido desactivada. Contacta al administrador.']);
         }
 
         $request->session()->regenerate();

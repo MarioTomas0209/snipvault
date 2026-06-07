@@ -6,6 +6,7 @@ export interface User {
     email: string;
     role: "admin" | "user";
     created_at: string;
+    is_active: boolean;
 }
 
 export interface Tag {

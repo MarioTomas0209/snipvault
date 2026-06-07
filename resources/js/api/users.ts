@@ -16,3 +16,6 @@ export const updateUser = (
 ) => client.put<User>(`/users/${id}`, data).then((r) => r.data);
 
 export const deleteUser = (id: number) => client.delete(`/users/${id}`);
+
+export const toggleUserActive = (id: number, is_active: boolean) =>
+    client.put<User>(`/users/${id}`, { is_active }).then((r) => r.data);
