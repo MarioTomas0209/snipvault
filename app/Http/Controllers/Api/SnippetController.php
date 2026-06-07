@@ -36,13 +36,21 @@ class SnippetController extends Controller
             $query->whereHas('favoritedBy', fn($q) => $q->where('user_id', $request->user()->id));
         }
 
-        $snippets = $query->latest()->get()->map(function (Snippet $snippet) {
+        if ($request->boolean('mine')) {
+            $query->where('user_id', $request->user()->id);
+        }
+
+        $perPage = min($request->integer('per_page', 12), 50);
+
+        $paginated = $query->latest()->paginate($perPage);
+
+        $paginated->getCollection()->transform(function (Snippet $snippet) {
             $snippet->favorited = (bool) $snippet->favorited;
 
             return $snippet;
         });
 
-        return response()->json($snippets);
+        return response()->json($paginated);
     }
 
     public function store(Request $request)

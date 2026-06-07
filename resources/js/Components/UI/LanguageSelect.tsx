@@ -6,12 +6,18 @@ interface Props {
     value: string;
     onChange: (value: string) => void;
     options?: readonly string[];
+    placeholder?: string;
+    emptyLabel?: string;
+    className?: string;
 }
 
 export default function LanguageSelect({
     value,
     onChange,
     options = LANGUAGES,
+    placeholder = "Buscar lenguaje...",
+    emptyLabel,
+    className = "",
 }: Props) {
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState("");
@@ -43,14 +49,21 @@ export default function LanguageSelect({
         setQuery("");
     };
 
+    const displayLabel = value || emptyLabel || "";
+    const showEmptyOption = emptyLabel && !query;
+
     return (
-        <div ref={containerRef} className="relative">
+        <div ref={containerRef} className={`relative ${className}`}>
             <button
                 type="button"
                 onClick={() => setOpen((prev) => !prev)}
                 className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg outline-none focus:border-violet-500 bg-white transition-colors text-left"
             >
-                <span className="truncate">{value}</span>
+                <span
+                    className={`truncate ${!value && emptyLabel ? "text-gray-500" : "text-gray-700"}`}
+                >
+                    {displayLabel}
+                </span>
                 <ChevronDown
                     size={16}
                     className={`shrink-0 text-gray-400 transition-transform ${open ? "rotate-180" : ""}`}
@@ -69,7 +82,7 @@ export default function LanguageSelect({
                                 type="text"
                                 value={query}
                                 onChange={(e) => setQuery(e.target.value)}
-                                placeholder="Buscar lenguaje..."
+                                placeholder={placeholder}
                                 autoFocus
                                 className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-md outline-none focus:border-violet-500"
                             />
@@ -77,10 +90,27 @@ export default function LanguageSelect({
                     </div>
 
                     <ul className="max-h-52 overflow-y-auto py-1">
-                        {filtered.length === 0 ? (
-                            <li className="px-3 py-2 text-sm text-gray-400">
-                                Sin resultados
+                        {showEmptyOption && (
+                            <li>
+                                <button
+                                    type="button"
+                                    onClick={() => selectOption("")}
+                                    className={`w-full px-3 py-2 text-sm text-left transition-colors ${
+                                        value === ""
+                                            ? "bg-violet-50 text-violet-700 font-medium"
+                                            : "text-gray-500 hover:bg-gray-50"
+                                    }`}
+                                >
+                                    {emptyLabel}
+                                </button>
                             </li>
+                        )}
+                        {filtered.length === 0 ? (
+                            !showEmptyOption && (
+                                <li className="px-3 py-2 text-sm text-gray-400">
+                                    Sin resultados
+                                </li>
+                            )
                         ) : (
                             filtered.map((option) => (
                                 <li key={option}>

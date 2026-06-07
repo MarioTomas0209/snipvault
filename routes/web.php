@@ -19,5 +19,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/snippets/create', fn() => Inertia::render('Snippets/Create'))->name('snippets.create');
     Route::get('/snippets/{id}/edit', fn() => Inertia::render('Snippets/Edit', ['id' => request()->id]))->name('snippets.edit');
     Route::get('/users', fn() => Inertia::render('Users/Index'))->name('users.index');
+    Route::get('/profile', fn() => Inertia::render('Profile'))->name('profile');
 });
 

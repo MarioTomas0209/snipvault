@@ -20,6 +20,7 @@ Route::get('/shared/{token}', [ShareTokenController::class, 'show']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
+    Route::put('/profile', [AuthController::class, 'updateProfile']);
 
     // Snippets
     Route::apiResource('snippets', SnippetController::class);

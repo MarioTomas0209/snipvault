@@ -87,27 +87,37 @@ export default function AppLayout({ children, title }: Props) {
                 {/* User */}
                 <div className="border-t border-gray-200 p-3">
                     <div
-                        className={`flex items-center gap-3 px-2 py-2 ${!sidebarOpen && "justify-center"}`}
+                        className={`flex items-center gap-2 ${!sidebarOpen && "justify-center"}`}
                     >
-                        <div className="w-8 h-8 rounded-full bg-violet-100 flex items-center justify-center shrink-0">
-                            <span className="text-xs font-medium text-violet-700">
-                                {auth.user.name.charAt(0).toUpperCase()}
-                            </span>
-                        </div>
-                        {sidebarOpen && (
-                            <div className="flex-1 min-w-0">
-                                <p className="text-sm font-medium text-gray-900 truncate">
-                                    {auth.user.name}
-                                </p>
-                                <p className="text-xs text-gray-500 truncate">
-                                    {auth.user.role}
-                                </p>
+                        <Link
+                            href="/profile"
+                            title="Editar perfil"
+                            className={`flex items-center gap-3 flex-1 min-w-0 px-2 py-2 rounded-lg transition-colors hover:bg-gray-50 ${
+                                currentPath === "/profile"
+                                    ? "bg-violet-50"
+                                    : ""
+                            } ${!sidebarOpen && "justify-center flex-none"}`}
+                        >
+                            <div className="w-8 h-8 rounded-full bg-violet-100 flex items-center justify-center shrink-0">
+                                <span className="text-xs font-medium text-violet-700">
+                                    {auth.user.name.charAt(0).toUpperCase()}
+                                </span>
                             </div>
-                        )}
+                            {sidebarOpen && (
+                                <div className="flex-1 min-w-0 text-left">
+                                    <p className="text-sm font-medium text-gray-900 truncate">
+                                        {auth.user.name}
+                                    </p>
+                                    <p className="text-xs text-gray-500 truncate">
+                                        {auth.user.role}
+                                    </p>
+                                </div>
+                            )}
+                        </Link>
                         {sidebarOpen && (
                             <button
                                 onClick={logout}
-                                className="p-1.5 text-gray-400 hover:text-red-500 transition-colors"
+                                className="p-1.5 shrink-0 text-gray-400 hover:text-red-500 transition-colors"
                                 title="Cerrar sesión"
                             >
                                 <LogOut size={16} />

@@ -1,5 +1,5 @@
 import client from "./client";
-import type { Snippet } from "../types";
+import type { PaginatedResponse, Snippet } from "../types";
 
 export type SnippetInput = {
     title?: string;
@@ -11,7 +11,9 @@ export type SnippetInput = {
 };
 
 export const getSnippets = (params?: object) =>
-    client.get<Snippet[]>("/snippets", { params }).then((r) => r.data);
+    client
+        .get<PaginatedResponse<Snippet>>("/snippets", { params })
+        .then((r) => r.data);
 
 export const getSnippet = (id: number) =>
     client.get<Snippet>(`/snippets/${id}`).then((r) => r.data);
