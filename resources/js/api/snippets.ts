@@ -1,19 +1,26 @@
 import client from "./client";
 import type { Snippet } from "../types";
 
+export type SnippetInput = {
+    title?: string;
+    description?: string | null;
+    code?: string;
+    language?: string;
+    is_public?: boolean;
+    tags: string[];
+};
+
 export const getSnippets = (params?: object) =>
     client.get<Snippet[]>("/snippets", { params }).then((r) => r.data);
 
 export const getSnippet = (id: number) =>
     client.get<Snippet>(`/snippets/${id}`).then((r) => r.data);
 
-export const createSnippet = (data: Partial<Snippet> & { tags: string[] }) =>
+export const createSnippet = (data: SnippetInput) =>
     client.post<Snippet>("/snippets", data).then((r) => r.data);
 
-export const updateSnippet = (
-    id: number,
-    data: Partial<Snippet> & { tags: string[] },
-) => client.put<Snippet>(`/snippets/${id}`, data).then((r) => r.data);
+export const updateSnippet = (id: number, data: SnippetInput) =>
+    client.put<Snippet>(`/snippets/${id}`, data).then((r) => r.data);
 
 export const deleteSnippet = (id: number) => client.delete(`/snippets/${id}`);
 
