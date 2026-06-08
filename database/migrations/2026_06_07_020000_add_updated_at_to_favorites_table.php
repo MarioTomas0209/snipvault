@@ -8,15 +8,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('favorites', function (Blueprint $table) {
-            $table->timestamp('updated_at')->nullable()->after('created_at');
-        });
+        if (!Schema::hasColumn('favorites', 'updated_at')) {
+            Schema::table('favorites', function (Blueprint $table) {
+                $table->timestamp('updated_at')->nullable()->after('created_at');
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('favorites', function (Blueprint $table) {
-            $table->dropColumn('updated_at');
-        });
+        if (Schema::hasColumn('favorites', 'updated_at')) {
+            Schema::table('favorites', function (Blueprint $table) {
+                $table->dropColumn('updated_at');
+            });
+        }
     }
 };
